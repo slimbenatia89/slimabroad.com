@@ -44,6 +44,7 @@ a:hover{text-decoration-thickness:2px}
 .nav a{font-size:1rem;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{border-bottom-color:currentColor}
 @media (max-width:519px){.nav .wide{display:none}}
+@media (max-width:359px){.top{gap:10px}.top .mark{font-size:1.125rem}.nav{gap:10px}.nav a{font-size:.9375rem}}
 
 /* buttons: one yellow button on a screen, the rest are quiet */
 .actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px}
@@ -57,21 +58,56 @@ a:hover{text-decoration-thickness:2px}
 .navy .btn.main:hover{background:var(--white);border-color:var(--white);color:var(--navy)}
 .tlink{font-weight:600}
 
-/* front page top */
-.hero{background:var(--navy);color:var(--white)}
-.hero picture,.hero img{display:block;width:100%}
-.hero img{aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}
-.hero .panel{padding:30px var(--pad) 40px}
-.hero h1{font-size:clamp(2.375rem,1.2rem + 3.4vw,3.75rem)}
-.hero .lede{color:var(--on-navy);margin-top:16px;max-width:30em}
-.hero .cap{color:var(--on-navy);margin-top:26px}
-.proof p{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.125rem,1rem + .6vw,1.375rem);line-height:1.35;border-left:3px solid var(--yellow);padding:4px 0 4px 16px;margin:30px 0 0}
+/* front page top: Slim, small, and the newest story, big. On a phone both fit on the first screen */
+.intro{background:var(--navy);color:var(--white);margin:0 calc(-1*var(--pad));display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center}
+.intro img{grid-column:2;grid-row:1;align-self:stretch;width:100%;height:100%;min-height:44vw;object-fit:cover}
+.intro .panel{grid-column:1;grid-row:1;padding:12px 12px 12px var(--pad)}
+.intro h1{font-size:clamp(1.25rem,6.2vw,2.5rem);line-height:1.12}
+.intro .panel p{font-size:clamp(.9375rem,4vw,1.125rem);line-height:1.35;color:var(--on-navy);margin-top:10px}
+.intro .cap{grid-column:1/-1;color:var(--on-navy);margin:0;padding:8px var(--pad);font-size:clamp(.75rem,3.5vw,.9375rem)}
+.newest .ph{display:block;overflow:hidden;background:var(--paper);margin:0 calc(-1*var(--pad))}
+.newest .ph img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform var(--dur) var(--ease)}
+.newest .ph.face img{object-position:50% 15%}
+.newest a.ph{text-decoration:none}
+.newest .ph:has(.plate){margin:16px 0 0}
+.newest .where{font-size:.9375rem;color:var(--muted);margin-top:16px}
+.newest h2{margin-top:6px}
+.newest h2 a{text-decoration:none}
+.newest h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.newest .lede{margin-top:14px;max-width:32em}
+.newest .actions{margin-top:22px}
+@media (hover:hover){.newest .ph:hover img{transform:scale(1.02)}}
 @media (min-width:900px){
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-  .hero picture{order:2}
-  .hero img{aspect-ratio:auto;height:min(86vh,820px);min-height:560px;object-position:35% 60%}
-  .hero .panel{align-self:center;justify-self:end;width:100%;max-width:580px;padding:48px clamp(32px,5vw,72px) 48px var(--pad)}
+  .front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,4vw,56px);align-items:start;padding-top:8px}
+  .intro{margin:0;display:block}
+  .intro img{height:auto;min-height:0;aspect-ratio:1}
+  .intro .panel{padding:26px 26px 8px}
+  .intro h1{font-size:2.125rem}
+  .intro .cap{padding:8px 26px 24px}
+  .newest .ph{margin:0}
 }
+
+/* find a story: topics and cities. A line here appears by itself when its topic has enough stories */
+.find{display:grid;gap:56px;padding-bottom:var(--gap)}
+.find h2{margin-bottom:22px}
+.index{border-top:1px solid var(--navy)}
+.index li{padding:18px 0;border-bottom:1px solid var(--line)}
+.index a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;text-decoration:none}
+.index b{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;font-size:clamp(1.5rem,1.3rem + .8vw,1.875rem);line-height:1.2;letter-spacing:-.01em}
+.index a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.index .n{font-size:.9375rem;color:var(--muted);white-space:nowrap}
+.index p{color:var(--muted);margin-top:4px}
+@media (min-width:900px){.find{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(48px,7vw,104px)}}
+
+/* choose a topic: plain links, no script */
+.filters{margin-top:34px;border-bottom:1px solid var(--line)}
+.filters ul{display:flex;flex-wrap:wrap;gap:0 clamp(16px,4vw,28px)}
+.filters a{display:block;padding:10px 0;margin-bottom:-1px;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.filters a span{font-weight:400;color:var(--muted)}
+.filters a:hover,.filters a[aria-current]{border-bottom-color:var(--navy)}
+.pagehead:has(+.list){padding-bottom:0}
+.list .after{margin-top:56px}
+.list{padding-top:clamp(28px,4vw,44px);padding-bottom:calc(var(--gap)*.55)}
 
 /* section heading with a link beside it */
 .hsec{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:clamp(26px,4vw,44px)}
@@ -82,9 +118,9 @@ a:hover{text-decoration-thickness:2px}
 .card a{display:block;text-decoration:none}
 .card .ph{display:block;overflow:hidden;background:var(--paper)}
 .card .ph img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform var(--dur) var(--ease)}
-.card .plate{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/2;background:var(--navy);color:var(--white);padding:22px}
-.card .plate .lab{font-size:.9375rem;font-weight:600;color:var(--navy);background:var(--yellow);align-self:flex-start;padding:2px 10px;border-radius:2px;margin-bottom:12px}
-.card .plate .q{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.25rem,1.05rem + 1vw,1.5rem);line-height:1.25}
+.plate{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/2;background:var(--navy);color:var(--white);padding:22px}
+.plate .lab{font-size:.9375rem;font-weight:600;color:var(--navy);background:var(--yellow);align-self:flex-start;padding:2px 10px;border-radius:2px;margin-bottom:12px}
+.plate .q{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.25rem,1.05rem + 1vw,1.5rem);line-height:1.25}
 .card .where{display:block;font-size:.9375rem;color:var(--muted);margin-top:16px}
 .card b{display:block;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;font-size:1.5rem;line-height:1.18;margin-top:4px;letter-spacing:-.01em}
 .card a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
@@ -103,19 +139,6 @@ a:hover{text-decoration-thickness:2px}
   .split.flip figure{order:-1}
 }
 
-/* a photo across the whole page */
-.bleed img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.bleed .cap{padding:0 var(--pad);max-width:1160px;margin:10px auto 0}
-@media (min-width:900px){.bleed img{aspect-ratio:21/9;max-height:78vh}}
-
-/* the ten countries */
-.lands ol{columns:2;column-gap:32px;border-top:1px solid var(--line)}
-.lands li{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.375rem,1.1rem + 1.4vw,2rem);line-height:1.2;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.lands h2{margin-bottom:22px}
-.lands .txt p+p{margin-top:16px}
-@media (min-width:900px){.lands .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(48px,7vw,104px);align-items:start}}
-@media (max-width:899px){.lands .txt{margin-bottom:28px}}
-
 /* photos from the road */
 .wall{display:grid;gap:28px}
 .wall img{width:100%;object-fit:cover}
@@ -127,12 +150,6 @@ a:hover{text-decoration-thickness:2px}
   .wall figure:nth-child(1) img{aspect-ratio:14/9}
   .wall figure:nth-child(2) img{aspect-ratio:10/9}
 }
-
-/* two notes side by side */
-.duo{display:grid;gap:44px}
-.duo h2{font-size:clamp(1.625rem,1.3rem + 1.2vw,2.125rem);margin-bottom:16px}
-.duo>div{border-top:1px solid var(--navy);padding-top:22px}
-@media (min-width:800px){.duo{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px)}}
 
 /* follow */
 .follow .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
