@@ -196,3 +196,19 @@ a:hover{text-decoration-thickness:2px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.top .nav,.foot,.brandline,.skip{display:none}body{font-size:11pt}.band{padding:14pt 0}}
+
+/* guide pages (guides.py) */
+.lead.whole img{aspect-ratio:auto}
+.films .card .ph img{aspect-ratio:4/5}
+@media (max-width:699px){.films{gap:28px}.films .card>*{display:grid;grid-template-columns:124px minmax(0,1fr);column-gap:18px;align-content:start}
+.films .ph{grid-row:1/5}.films .card .where{margin-top:0}.films .go{justify-self:start}}
+@media (min-width:700px){.films{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.films .go{margin-top:18px}
+.films .card a:hover .go{background:var(--navy);color:var(--white)}
+.films .soon{display:block;margin-top:14px;color:var(--muted)}
+.stops{list-style:none;padding:0}
+.stops li{padding:26px 0;border-top:1px solid var(--line)}
+.stops li:first-child{border-top-color:var(--navy)}
+.prose .stops h3{margin:0 0 8px}
+.stops figure{margin-top:20px}
+.stops img{width:100%}
