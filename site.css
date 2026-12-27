@@ -268,3 +268,5 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .costs th,.costs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
 .costs td{text-align:right;font-weight:600;padding-left:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .citypage>h2:first-child{margin-top:0}
+.citypage>figure img{width:100%}
+.citypage>p+figure{margin-top:24px}
