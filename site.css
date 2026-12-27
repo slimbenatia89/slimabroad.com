@@ -256,7 +256,8 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .sheet a:hover .pin{fill:var(--navy-2)}
 .sheet .bus{fill:var(--sky);stroke:var(--navy);stroke-width:1.4}
 .sheet .num{fill:var(--white);font:600 14px/1 var(--sans);text-anchor:middle;dominant-baseline:central}
-.sheet .street{fill:var(--muted);stroke:var(--white);stroke-width:3px;paint-order:stroke;font:500 12px/1 var(--sans);text-anchor:middle}
+.sheet .street{fill:var(--muted);stroke:var(--white);stroke-width:3px;paint-order:stroke;font:500 14px/1 var(--sans);text-anchor:middle}
+@media (max-width:359px){.sheet .num,.sheet .street{font-size:16px}}
 .places{counter-reset:p;margin-top:24px;border-top:1px solid var(--line)}
 .places li{counter-increment:p;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .places li::before{content:counter(p) ".";min-width:1.6em;font-weight:600}
