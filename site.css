@@ -99,6 +99,7 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .find{display:grid;gap:56px;padding-bottom:var(--gap)}
 .find h2{margin-bottom:22px}
 .index{border-top:1px solid var(--navy)}
+#city-h{margin-bottom:12px}
 .index li{padding:18px 0;border-bottom:1px solid var(--line)}
 .index a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;text-decoration:none}
 .index b{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;font-size:var(--f-card);line-height:1.25;letter-spacing:-.01em}
