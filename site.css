@@ -239,3 +239,31 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .prose .stops h3{margin:0 0 8px}
 .stops figure{margin-top:20px}
 .stops img{width:100%}
+/* city pages: at a glance, the map, the prices */
+.prose .stops .small+p{margin-top:8px}
+.glance{border-top:1px solid var(--navy)}
+.glance div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.glance dt{color:var(--muted)}
+.glance dd{font-weight:600}
+.map{margin-top:22px}
+.sheet{position:relative;border:1px solid var(--line)}
+.sheet img,.sheet svg{display:block;width:100%;height:auto}
+.sheet svg{position:absolute;inset:0;height:100%}
+.sheet .way{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.sheet svg a{text-decoration:none}
+.sheet .stem{stroke:var(--navy);stroke-width:1.2}
+.sheet .spot,.sheet .pin{fill:var(--navy);stroke:var(--white);stroke-width:1.4}
+.sheet a:hover .pin{fill:var(--navy-2)}
+.sheet .bus{fill:var(--sky);stroke:var(--navy);stroke-width:1.4}
+.sheet .num{fill:var(--white);font:600 14px/1 var(--sans);text-anchor:middle;dominant-baseline:central}
+.sheet .street{fill:var(--muted);stroke:var(--white);stroke-width:3px;paint-order:stroke;font:500 12px/1 var(--sans);text-anchor:middle}
+.places{counter-reset:p;margin-top:24px;border-top:1px solid var(--line)}
+.places li{counter-increment:p;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.places li::before{content:counter(p) ".";min-width:1.6em;font-weight:600}
+@media (min-width:700px){.places{columns:2;column-gap:40px;border-top:0}.places li{break-inside:avoid}}
+.stops li{scroll-margin-top:12px}
+.stops .find{font-size:var(--f-small);margin-top:12px}
+.costs{width:100%;border-collapse:collapse;border-top:1px solid var(--navy)}
+.costs th,.costs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
+.costs td{text-align:right;font-weight:600;padding-left:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.citypage>h2:first-child{margin-top:0}
