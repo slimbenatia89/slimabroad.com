@@ -66,37 +66,37 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .navy .btn.main:hover{background:var(--white);border-color:var(--white);color:var(--navy)}
 .tlink{font-weight:600}
 
-/* front page top: Slim, small, and the newest story, big. On a phone both fit on the first screen */
-.intro{background:var(--navy);color:var(--white);margin:0 calc(-1*var(--pad));display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center}
-.intro img{grid-column:2;grid-row:1;align-self:stretch;width:100%;height:100%;min-height:44vw;object-fit:cover}
-.intro .panel{grid-column:1;grid-row:1;padding:12px 12px 12px var(--pad)}
-.intro h1{font-size:clamp(1.25rem,6.2vw,2.5rem);line-height:1.12}
-.intro .panel p{font-size:var(--f-small);line-height:1.35;color:var(--on-navy);margin-top:10px}
-.intro .cap{grid-column:1/-1;color:var(--on-navy);margin:0;padding:8px var(--pad)}
+/* front page: one line that says what this is, then the newest guide with the place in the picture (BLOG RULES.md) */
+.intro{padding-top:clamp(24px,3.4vw,44px);padding-bottom:clamp(22px,2.6vw,34px)}
+.intro h1{font-size:var(--f-read)}
+.intro p{margin-top:14px;max-width:40em;color:var(--muted)}
+.newest{display:grid;gap:20px}
 .newest .ph{display:block;overflow:hidden;background:var(--paper);margin:0 calc(-1*var(--pad))}
-.newest .ph img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform var(--dur) var(--ease)}
-.newest .ph.face img{object-position:50% 15%}
-.newest a.ph{text-decoration:none}
-.newest .ph:has(.plate){margin:16px 0 0}
-.newest .where{font-size:var(--f-small);color:var(--muted);margin-top:16px}
-.newest h2{margin-top:6px}
+.newest .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .newest h2 a{text-decoration:none}
 .newest h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
-.newest .lede{margin-top:14px;max-width:32em}
+.newest h2+p{margin-top:14px}
+.newest .by{margin-top:14px}
 .newest .actions{margin-top:22px}
-@media (hover:hover){.newest .ph:hover img{transform:scale(1.02)}}
 @media (min-width:900px){
-  .front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,4vw,56px);align-items:start;padding-top:8px}
-  .intro{margin:0;display:block}
-  .intro img{height:auto;min-height:0;aspect-ratio:1}
-  .intro .panel{padding:26px 26px 8px}
-  .intro h1{font-size:2.125rem}
-  .intro .cap{padding:8px 26px 24px}
+  .newest{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(32px,4vw,52px);align-items:center}
   .newest .ph{margin:0}
 }
+.card p{margin-top:10px}
+.card .by{margin-top:10px}
+.lists{display:grid;gap:56px}
+.lists h2{margin-bottom:20px}
+.titles .by{margin-top:8px}
+@media (min-width:900px){.lists{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,88px)}}
+.writer{display:grid;gap:28px}
+.writer img{width:200px;aspect-ratio:4/5;object-fit:cover}
+.writer h2{margin-bottom:16px}
+.writer p+p{margin-top:14px}
+.writer div{max-width:38em}
+@media (min-width:700px){.writer{grid-template-columns:280px minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}.writer img{width:100%}}
 
 /* find a story: topics and cities. A line here appears by itself when its topic has enough stories */
-.find{display:grid;gap:56px;padding-bottom:var(--gap)}
+.find{display:grid;gap:48px}
 .find h2{margin-bottom:22px}
 .index{border-top:1px solid var(--navy)}
 #city-h{margin-bottom:12px}
@@ -106,7 +106,7 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .index a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .index .n{font-size:var(--f-small);color:var(--muted);white-space:nowrap}
 .index p{color:var(--muted);margin-top:4px}
-@media (min-width:900px){.find{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(48px,7vw,104px)}}
+@media (min-width:900px){.find{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(48px,7vw,104px)}}
 
 /* choose a topic: plain links, no script */
 .filters{margin-top:34px;border-bottom:1px solid var(--line)}
@@ -132,6 +132,7 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .plate .q{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:var(--f-card);line-height:1.25}
 .card .where{display:block;font-size:var(--f-small);color:var(--muted);margin-top:16px}
 .card b{display:block;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;font-size:var(--f-card);line-height:1.18;margin-top:4px;letter-spacing:-.01em}
+.card .ph+b{margin-top:16px}
 .card a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 @media (hover:hover){.card a:hover .ph img{transform:scale(1.03)}}
 @media (min-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -268,6 +269,53 @@ main:has(>.pagehead:not(.narrow)) .narrow>*{max-width:700px}
 .costs{width:100%;border-collapse:collapse;border-top:1px solid var(--navy)}
 .costs th,.costs td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
 .costs td{text-align:right;font-weight:600;padding-left:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.citypage>h2:first-child{margin-top:0}
 .citypage>figure img{width:100%}
 .citypage>p+figure{margin-top:24px}
+/* a full guide: the wide picture, the contents, the practical box */
+.pagehead.prose:has(+.wide){padding-bottom:0}
+.wide .lead{margin-top:clamp(24px,3vw,36px)}
+.wide .lead img{aspect-ratio:3/2}
+@media (max-width:699px){.wide .lead img{width:calc(100% + 2*var(--pad));max-width:none;margin-left:calc(-1*var(--pad))}}
+@media (min-width:1000px){.wide .lead img{aspect-ratio:16/9;object-position:50% 70%}}
+.opening{padding-top:clamp(28px,4vw,44px)}
+.opening .lede{margin-top:0}
+.toc ol{columns:1;border-top:1px solid var(--navy)}
+.toc li{border-bottom:1px solid var(--line);break-inside:avoid}
+.toc a{display:block;padding:11px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media (min-width:700px){.toc ol{columns:2;column-gap:40px;border-top:0}}
+.citypage h2,.citypage h3{scroll-margin-top:16px}
+.prose h4{font:600 var(--f-text)/1.35 var(--sans);margin:30px 0 8px}
+.dots{margin-top:18px}
+.prose .dots li{padding-left:22px;position:relative}
+.dots li+li{margin-top:10px}
+.dots li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--navy)}
+.facts{margin-top:22px;background:var(--paper);padding:6px 20px}
+.facts div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:var(--f-small);line-height:1.6;color:var(--muted)}
+.facts dd{line-height:1.5}
+@media (min-width:600px){.facts div{grid-template-columns:170px minmax(0,1fr);gap:2px 20px}}
+@media (max-width:599px){.facts{padding:6px 14px}}
+.prose .find{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:var(--f-small);margin-top:12px}
+.find a{padding:4px 0}
+.prose .find+p{margin-top:20px}
+.prose figure+p,.prose figure+table{margin-top:24px}
+.prose p+table,.prose p+figure,.prose div+figure{margin-top:24px}
+.citypage>h2:first-child{margin-top:clamp(36px,5vw,56px)}
+.opening>h2{margin-top:36px}
+.stops figure:not(.whole) img{aspect-ratio:1;object-fit:cover;object-position:50% 35%}
+@media (min-width:700px){.stops figure:not(.whole) img{aspect-ratio:5/4}}
+.costs thead th{font-size:var(--f-small);color:var(--muted)}
+.costs thead th+th{text-align:right;padding-left:14px}
+.costs.words td{white-space:normal}
+@media (max-width:519px){.costs.three td{white-space:normal}}
+.plan{width:100%;border-collapse:collapse;border-top:1px solid var(--navy);margin-top:22px}
+.plan th,.plan td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.plan th{width:5.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.again{display:grid;gap:22px}
+.again img{width:180px}
+@media (min-width:600px){.again{grid-template-columns:minmax(0,1fr) 220px;gap:36px;align-items:start}.again img{width:100%}}
+.sources{margin-top:18px}
+.sources li{padding:9px 0;border-bottom:1px solid var(--line)}
+@media (min-width:700px){.sources{columns:2;column-gap:40px}.sources li{break-inside:avoid}}
